@@ -64,6 +64,7 @@ class ConnectorSettings(View):
         return TemplateResponse(request, "settings/connectors/connectors.html", data)
 
 
+@permission_required("bookwyrm.edit_instance_settings", raise_exception=True)
 def deactivate_connector(request, connector_id):
     """we don't want to use this connector"""
 
@@ -72,6 +73,7 @@ def deactivate_connector(request, connector_id):
     return redirect("/settings/connectors/")
 
 
+@permission_required("bookwyrm.edit_instance_settings", raise_exception=True)
 def activate_connector(request, connector_id: int):
     """oops changed our mind"""
 
@@ -80,6 +82,7 @@ def activate_connector(request, connector_id: int):
     return redirect("/settings/connectors/")
 
 
+@permission_required("bookwyrm.edit_instance_settings", raise_exception=True)
 def set_connector_priority(request, connector_id: int):
     """what order should connectors appear in?"""
 
@@ -89,6 +92,7 @@ def set_connector_priority(request, connector_id: int):
     return redirect("/settings/connectors/")
 
 
+@permission_required("bookwyrm.edit_instance_settings", raise_exception=True)
 def update_connector(request, connector_id: int):
     """update connector info such as API endpoints"""
 
@@ -98,6 +102,7 @@ def update_connector(request, connector_id: int):
     return redirect("/settings/connectors/")
 
 
+@permission_required("bookwyrm.edit_instance_settings", raise_exception=True)
 def create_connector(request):
     """create a new optional connector"""
 
