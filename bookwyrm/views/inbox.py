@@ -115,12 +115,18 @@ def raise_is_blocked_activity(activity_json):
 def raise_is_not_owner(request, activity_json):
     """make sure that the object domain matches the sender domain"""
     # these will raise error if they are malformed
-    try:
-        actor_domain = activity_json.get("actor").split("@")[1]
-    except IndexError as err:
-        raise BadRequest() from err
-    object_id = activity_json.get("object", {}).get("id")
+    actor_id = activity_json.get("actor")
+    actor_domain = urlparse(actor_id).hostname
+
+    activity_object = activity_json.get("object")
+    if isinstance(activity_object, dict):
+        object_id = activity_object.get("id")
+    elif isinstance(activity_object, str):
+        object_id = activity_object
+    else:
+        raise BadRequest()
     object_domain = urlparse(object_id).hostname
+
     if object_domain in ["", None] or actor_domain in ["", None]:
         raise BadRequest()
 

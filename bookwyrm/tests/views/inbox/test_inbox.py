@@ -22,7 +22,7 @@ class Inbox(TestCase):
         self.create_json = {
             "id": "hi",
             "type": "Create",
-            "actor": "hi@testserver",
+            "actor": "https:/testserver/user/mouse",
             "to": ["https://www.w3.org/ns/activitystreams#public"],
             "cc": ["https://example.com/user/mouse/followers"],
             "object": {},
@@ -131,7 +131,7 @@ class Inbox(TestCase):
         """a known type, for which we start a task"""
         activity = self.create_json
         activity["object"] = {
-            "id": "https://example.com/list/22",
+            "id": "https://testserver/list/22",
             "type": "BookList",
             "totalItems": 1,
             "first": "https://example.com/list/22?page=1",
