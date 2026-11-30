@@ -155,6 +155,45 @@ class RssFeedView(TestCase):
         self.assertEqual(result.status_code, 200)
         self.assertIn(b"Example Edition", result.content)
 
+    def test_rss_shelf_limit(self, *_):
+        """the shelf rss feed respects the limit query parameter"""
+        with (
+            patch("bookwyrm.models.activitypub_mixin.broadcast_task.apply_async"),
+            patch("bookwyrm.activitystreams.add_book_statuses_task.delay"),
+        ):
+            shelf = models.Shelf.objects.create(
+                name="Test Shelf", identifier="test-shelf", user=self.local_user
+            )
+            for i in range(60):
+                book = models.Edition.objects.create(
+                    title=f"Book {i}",
+                    remote_id=f"https://example.com/book/limit-{i}",
+                    parent_work=self.book.parent_work,
+                )
+                models.ShelfBook.objects.create(
+                    book=book,
+                    shelf=shelf,
+                    user=self.local_user,
+                )
+        view = rss_feed.RssShelfFeed()
+
+        def item_count(query):
+            request = self.factory.get(f"/user/books/test-shelf/rss{query}")
+            request.user = self.local_user
+            result = view(
+                request,
+                username=self.local_user.username,
+                shelf_identifier="test-shelf",
+            )
+            self.assertEqual(result.status_code, 200)
+            return result.content.count(b"<item>")
+
+        self.assertEqual(item_count(""), 10)
+        self.assertEqual(item_count("?limit=25"), 25)
+        self.assertEqual(item_count("?limit=500"), 50)
+        self.assertEqual(item_count("?limit=0"), 1)
+        self.assertEqual(item_count("?limit=beep"), 10)
+
     def test_shelf_renders_rss_link_correctly(self, *_):
         """test the link is stable"""
 

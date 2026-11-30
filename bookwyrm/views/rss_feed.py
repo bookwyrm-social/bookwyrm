@@ -8,6 +8,9 @@ from ..models import Review, Quotation, Comment
 
 from .helpers import get_user_from_username
 
+SHELF_FEED_DEFAULT_LIMIT = 10
+SHELF_FEED_MAX_LIMIT = 50
+
 
 class RssFeed(Feed):
     """serialize user's posts in rss feed"""
@@ -206,6 +209,12 @@ class RssShelfFeed(Feed):
             privacy__in=["public", "unlisted"],
         )
         shelf.raise_visible_to_user(request.user)
+        # optional ?limit= query parameter, stored on the (per-request) shelf
+        try:
+            limit = int(request.GET.get("limit", SHELF_FEED_DEFAULT_LIMIT))
+        except (TypeError, ValueError):
+            limit = SHELF_FEED_DEFAULT_LIMIT
+        shelf.rss_limit = max(1, min(limit, SHELF_FEED_MAX_LIMIT))
         return shelf
 
     def link(self, obj):
@@ -218,7 +227,8 @@ class RssShelfFeed(Feed):
 
     def items(self, obj):
         """the user's activity feed"""
-        return obj.books.order_by("-shelfbook__shelved_date")[:10]
+        limit = getattr(obj, "rss_limit", SHELF_FEED_DEFAULT_LIMIT)
+        return obj.books.order_by("-shelfbook__shelved_date")[:limit]
 
     def item_link(self, item):
         """link to the status"""
