@@ -25,5 +25,30 @@
 
 {% include 'settings/users/user_moderation_actions.html' with user=user %}
 
+{% if user.local %}
+<div class="block content">
+    <h3>
+        {% trans "Remove two-factor authentication" %}
+    </h3>
+    <div class="box">
+        <p class="notification">
+            {% trans "Use with caution! Ensure the user requesting this is who they say they are." %}
+        </p>
+        {% if user.two_factor_auth %}
+        <form name="remove-2fa" action="{% url 'settings-user-remove-2fa' user.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="button is-danger is-light">
+                {% trans "Remove two-factor authentication" %}
+            </button>
+        </form>
+        {% else %}
+        <p>
+            <em>{% trans "Two-factor authentication is not enabled for this user" %}</em>
+        </p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
 {% endblock %}
 

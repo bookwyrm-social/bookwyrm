@@ -124,6 +124,21 @@ class ActivateUserAdmin(View):
     permission_required("bookwyrm.moderate_user", raise_exception=True),
     name="dispatch",
 )
+class Remove2FAAdmin(View):
+    """Manually remove a user's two factor authentication"""
+    def post(self, request, user_id):
+        """activate user"""
+        user = get_object_or_404(models.User, id=user_id, local=True)
+        user.two_factor_auth = False
+        user.save(update_fields=["two_factor_auth"], broadcast=False)
+        return redirect("settings-user", user.id)
+
+
+@method_decorator(login_required, name="dispatch")
+@method_decorator(
+    permission_required("bookwyrm.moderate_user", raise_exception=True),
+    name="dispatch",
+)
 class ForcePasswordResetAdmin(View):
     """Require a group of users to reset their passwords"""
 

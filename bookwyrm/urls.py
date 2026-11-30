@@ -250,6 +250,11 @@ urlpatterns = [
         name="settings-activate-user",
     ),
     re_path(
+        r"^settings/users/(?P<user_id>\d+)/remove-2fa/?$",
+        views.Remove2FAAdmin.as_view(),
+        name="settings-user-remove-2fa",
+    ),
+    re_path(
         r"^settings/users/set-merge-permissions/(?P<user_id>\d+)/?$",
         views.SetMergePermission.as_view(),
         name="settings-user-manage-data-perms",

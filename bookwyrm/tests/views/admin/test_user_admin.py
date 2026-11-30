@@ -3,6 +3,7 @@
 from unittest.mock import patch
 
 from django.contrib.auth.models import Group
+from django.core.exceptions import PermissionDenied
 from django.template.response import TemplateResponse
 from django.test import TestCase
 from django.test.client import RequestFactory
@@ -23,39 +24,34 @@ class UserAdminViews(TestCase):
         initdb.init_permissions()
         moderator = Group.objects.get(name="moderator")
         editor = Group.objects.get(name="editor")
-        with (
-            patch("bookwyrm.suggested_users.rerank_suggestions_task.delay"),
-            patch("bookwyrm.activitystreams.populate_stream_task.delay"),
-            patch("bookwyrm.lists_stream.populate_lists_task.delay"),
-        ):
-            cls.local_user = models.User.objects.create_user(
-                "mouse@local.com",
-                "mouse@mouse.mouse",
-                "password",
-                local=True,
-                localname="mouse",
-            )
-            cls.user_user = models.User.objects.create_user(
-                "user@local.com",
-                "user@user.user",
-                "password",
-                local=True,
-                localname="user",
-            )
-            cls.user_editor = models.User.objects.create_user(
-                "editor@local.com",
-                "editor@editor.editor",
-                "password",
-                local=True,
-                localname="editor",
-            )
-            cls.user_editor_2 = models.User.objects.create_user(
-                "editor_2@local.com",
-                "editor_2@editor_2.editor_2",
-                "password",
-                local=True,
-                localname="editor_2",
-            )
+        cls.local_user = models.User.objects.create_user(
+            "mouse@local.com",
+            "mouse@mouse.mouse",
+            "password",
+            local=True,
+            localname="mouse",
+        )
+        cls.user_user = models.User.objects.create_user(
+            "user@local.com",
+            "user@user.user",
+            "password",
+            local=True,
+            localname="user",
+        )
+        cls.user_editor = models.User.objects.create_user(
+            "editor@local.com",
+            "editor@editor.editor",
+            "password",
+            local=True,
+            localname="editor",
+        )
+        cls.user_editor_2 = models.User.objects.create_user(
+            "editor_2@local.com",
+            "editor_2@editor_2.editor_2",
+            "password",
+            local=True,
+            localname="editor_2",
+        )
         cls.local_user.groups.set([moderator])
         cls.user_editor.groups.set([editor])
         cls.user_editor_2.groups.set([editor])
@@ -110,6 +106,33 @@ class UserAdminViews(TestCase):
         self.assertEqual(
             list(self.local_user.groups.values_list("name", flat=True)), ["editor"]
         )
+
+    def test_user_admin_remove_2fa(self):
+        """ Admin can remove 2FA for a user"""
+        self.user_user.two_factor_auth = True
+        self.user_user.save(broadcast=False)
+
+        view = views.Remove2FAAdmin.as_view()
+        request = self.factory.post("")
+        request.user = self.local_user
+        view(request, self.user_user.id)
+
+        self.user_user.refresh_from_db()
+        self.assertFalse(self.user_user.two_factor_auth)
+
+    def test_user_admin_remove_2fa_permission_denied(self):
+        """ Admin can remove 2FA for a user"""
+        self.user_user.two_factor_auth = True
+        self.user_user.save(broadcast=False)
+
+        view = views.Remove2FAAdmin.as_view()
+        request = self.factory.post("")
+        request.user = self.user_editor
+        with self.assertRaises(PermissionDenied):
+            view(request, self.user_user.id)
+
+        self.user_user.refresh_from_db()
+        self.assertTrue(self.user_user.two_factor_auth)
 
     @patch("bookwyrm.suggested_users.rerank_suggestions_task.delay")
     @patch("bookwyrm.activitystreams.populate_stream_task.delay")

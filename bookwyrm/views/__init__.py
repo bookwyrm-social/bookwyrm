@@ -62,7 +62,7 @@ from .admin.reports import (
 )
 from .admin.site import Site, Registration, RegistrationLimited
 from .admin.themes import Themes, delete_theme, test_theme
-from .admin.user_admin import UserAdmin, UserAdminList, ActivateUserAdmin
+from .admin.user_admin import UserAdmin, UserAdminList, ActivateUserAdmin, Remove2FAAdmin
 from .admin.user_admin import ForcePasswordResetAdmin, SetMergePermission
 
 # user preferences
