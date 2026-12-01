@@ -8,6 +8,8 @@ from ..models import Review, Quotation, Comment
 
 from .helpers import get_user_from_username
 
+RSS_FEED_LIMIT = 50
+
 
 class RssFeed(Feed):
     """serialize user's posts in rss feed"""
@@ -42,7 +44,7 @@ class RssFeed(Feed):
             .filter(
                 privacy__in=["public", "unlisted"],
             )
-            .order_by("-published_date")[:10]
+            .order_by("-published_date")[:RSS_FEED_LIMIT]
         )
 
     def item_link(self, item):
@@ -85,7 +87,7 @@ class RssReviewsOnlyFeed(Feed):
         return Review.objects.filter(
             user=obj,
             privacy__in=["public", "unlisted"],
-        ).order_by("-published_date")[:10]
+        ).order_by("-published_date")[:RSS_FEED_LIMIT]
 
     def item_link(self, item):
         """link to the status"""
@@ -127,7 +129,7 @@ class RssQuotesOnlyFeed(Feed):
         return Quotation.objects.filter(
             user=obj,
             privacy__in=["public", "unlisted"],
-        ).order_by("-published_date")[:10]
+        ).order_by("-published_date")[:RSS_FEED_LIMIT]
 
     def item_link(self, item):
         """link to the status"""
@@ -169,7 +171,7 @@ class RssCommentsOnlyFeed(Feed):
         return Comment.objects.filter(
             user=obj,
             privacy__in=["public", "unlisted"],
-        ).order_by("-published_date")[:10]
+        ).order_by("-published_date")[:RSS_FEED_LIMIT]
 
     def item_link(self, item):
         """link to the status"""
@@ -218,7 +220,7 @@ class RssShelfFeed(Feed):
 
     def items(self, obj):
         """the user's activity feed"""
-        return obj.books.order_by("-shelfbook__shelved_date")[:10]
+        return obj.books.order_by("-shelfbook__shelved_date")[:RSS_FEED_LIMIT]
 
     def item_link(self, item):
         """link to the status"""

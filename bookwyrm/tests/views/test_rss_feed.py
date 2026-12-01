@@ -174,3 +174,35 @@ class RssFeedView(TestCase):
             param_response,
             f'<link rel="alternate" type="application/rss+xml" href="{shelf.remote_id}/rss" title="{self.local_user.localname} - {shelf.name}" />',
         )
+
+    def test_shelf_rss_feed_limit(self, *_) -> None:
+        """test that the maximum number in the rss feed is equal to RSS_FEED_LIMIT"""
+
+        with (
+            patch("bookwyrm.models.activitypub_mixin.broadcast_task.apply_async"),
+            patch("bookwyrm.activitystreams.add_book_statuses_task.delay"),
+        ):
+            shelf = models.Shelf.objects.create(
+                name="Test Shelf", identifier="test-shelf", user=self.local_user
+            )
+            for i in range(rss_feed.RSS_FEED_LIMIT + 5):
+                work = models.Work.objects.create(title=f"Test Work {i}")
+                book = models.Edition.objects.create(
+                    title=f"Example {i}",
+                    remote_id=f"https://example.com/rss-limit/{i}",
+                    parent_work=work,
+                )
+                models.ShelfBook.objects.create(
+                    book=book,
+                    shelf=shelf,
+                    user=self.local_user,
+                )
+
+        view = rss_feed.RssShelfFeed()
+        request = self.factory.get("/user/books/test-shelf/rss")
+        request.user = self.local_user
+        result = view(
+            request, username=self.local_user.username, shelf_identifier="test-shelf"
+        )
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.content.count(b"<item>"), rss_feed.RSS_FEED_LIMIT)
