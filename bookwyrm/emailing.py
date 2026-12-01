@@ -2,10 +2,11 @@
 
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
+from django.utils import translation
 
 from bookwyrm import models, settings
 from bookwyrm.tasks import app, EMAIL
-from bookwyrm.settings import DOMAIN, BASE_URL
+from bookwyrm.settings import DOMAIN, BASE_URL, LANGUAGE_CODE
 
 
 def email_data():
@@ -63,8 +64,14 @@ def moderation_report_email(report):
     for admin in models.User.objects.filter(
         groups__name__in=["admin", "moderator"]
     ).distinct():
-        data["user"] = admin.display_name
-        send_email.delay(admin.email, *format_email("moderation_report", data))
+        lang = admin.preferred_language
+
+        if lang is None or lang == "":
+            lang = LANGUAGE_CODE  # Use instance language
+
+        with translation.override(lang):
+            data["user"] = admin.display_name
+            send_email.delay(admin.email, *format_email("moderation_report", data))
 
 
 def format_email(email_name, data):

@@ -2,10 +2,13 @@
 
 from unittest.mock import patch
 
+from django.contrib.auth.models import Group
 from django.test import TestCase
 from django.test.client import RequestFactory
+from django.utils import translation
 
 from bookwyrm import emailing, models
+from bookwyrm.management.commands import initdb
 
 
 @patch("bookwyrm.emailing.send_email.delay")
@@ -28,9 +31,65 @@ class Emailing(TestCase):
                 localname="mouse",
             )
 
+            cls.rat = models.User.objects.create_user(
+                "rat@local.com",
+                "rat@mouse.mouse",
+                "password",
+                local=True,
+                localname="rat",
+            )
+
+            cls.admin = models.User.objects.create_user(
+                "admin@local.com",
+                "admin@mouse.mouse",
+                "password",
+                local=True,
+                localname="admin",
+            )
+
+            cls.admin_de = models.User.objects.create_user(
+                "admin_de@local.com",
+                "admin_de@mouse.mouse",
+                "password",
+                local=True,
+                localname="admin_de",
+                preferred_language="de-de",
+            )
+
+        initdb.init_groups()
+        group = Group.objects.get(name="admin")
+        cls.admin.groups.set([group])
+        cls.admin_de.groups.set([group])
+
     def setUp(self):
         """other test data"""
         self.factory = RequestFactory()
+
+    def test_report_email(self, email_mock):
+        """check if report emails are in the right language"""
+        report = models.Report.objects.create(
+            user=self.local_user, reported_user=self.rat
+        )
+
+        with translation.override("es-es"):
+            emailing.moderation_report_email(report)
+
+        self.assertEqual(email_mock.call_count, 2)
+
+        mock_reports = email_mock.call_args_list
+
+        for mock_report in mock_reports:
+            recipient = mock_report.args[0]
+            subject = mock_report.args[1]
+
+            if recipient == "admin_de@mouse.mouse":
+                self.assertEqual(subject, "Neuer Bericht für BookWyrm")
+                self.assertEqual(len(mock_report.args), 4)
+            elif recipient == "admin@mouse.mouse":
+                self.assertEqual(subject, "New report for BookWyrm")
+                self.assertEqual(len(mock_report.args), 4)
+            else:
+                self.fail()
 
     def test_invite_email(self, email_mock):
         """load the invite email"""
