@@ -107,7 +107,7 @@ class Inbox(TestCase):
         """make sure the object is local to the sender"""
         activity = self.create_json
         activity["object"] = {
-            "id": "https://example.com/list/22",
+            "id": "https://example.com/list/23",
             "type": "BookList",
             "totalItems": 1,
             "first": "https://example.com/list/22?page=1",
