@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 16:37+0000\n"
+"POT-Creation-Date: 2026-12-02 19:37+0000\n"
 "PO-Revision-Date: 2021-02-28 17:19-0800\n"
 "Last-Translator: Mouse Reeve <mousereeve@riseup.net>\n"
 "Language-Team: English <LL@li.org>\n"
@@ -36,6 +36,76 @@ msgstr ""
 
 #: bookwyrm/forms/admin.py:50
 msgid "Unlimited"
+msgstr ""
+
+#: bookwyrm/forms/author.py:38
+msgid "The GoodReads key for \"goodreads.com/author/show/1234567.Example_Author\" would be \"1234567\""
+msgstr ""
+
+#: bookwyrm/forms/author.py:40 bookwyrm/forms/books.py:87
+#: bookwyrm/forms/books.py:88 bookwyrm/forms/books.py:133
+msgid "Separate multiple values with commas."
+msgstr ""
+
+#: bookwyrm/forms/author.py:41
+msgid "About ISNI"
+msgstr ""
+
+#: bookwyrm/forms/author.py:42
+msgid "Openlibrary keys for authors should end in \"A\""
+msgstr ""
+
+#: bookwyrm/forms/author.py:43 bookwyrm/forms/books.py:90
+#: bookwyrm/forms/books.py:135 bookwyrm/forms/books.py:181
+msgid "The Internet Speculative Fiction Database"
+msgstr ""
+
+#: bookwyrm/forms/author.py:44 bookwyrm/forms/books.py:139
+msgid "Bibliothèque nationale de France"
+msgstr ""
+
+#: bookwyrm/forms/author.py:45
+msgid "The Virtual International Authority File"
+msgstr ""
+
+#: bookwyrm/forms/books.py:79 bookwyrm/forms/books.py:129
+msgid "Remove words like \"The\" from the beginning of the title for alphabetization"
+msgstr ""
+
+#: bookwyrm/forms/books.py:81
+msgid "A unique number associated with a record in WorldCat"
+msgstr ""
+
+#: bookwyrm/forms/books.py:82
+msgid "About ISBNs"
+msgstr ""
+
+#: bookwyrm/forms/books.py:84
+msgid "If an ISBN 13 is provided, the ISBN 10 will be computed automatically on save"
+msgstr ""
+
+#: bookwyrm/forms/books.py:86
+msgid "Openlibrary keys for editions should end in \"M\""
+msgstr ""
+
+#: bookwyrm/forms/books.py:89 bookwyrm/forms/books.py:134
+msgid "To edit details of a series itself, click the series name"
+msgstr ""
+
+#: bookwyrm/forms/books.py:92
+msgid "The GoodReads key for \"goodreads.com/book/show/1234567-example-book\" would be \"1234567\""
+msgstr ""
+
+#: bookwyrm/forms/books.py:131
+msgid "https://id.loc.gov/authorities/names.html"
+msgstr ""
+
+#: bookwyrm/forms/books.py:132
+msgid "Openlibrary keys for works should end in \"W\""
+msgstr ""
+
+#: bookwyrm/forms/books.py:137
+msgid "The GoodReads key for \"https://www.goodreads.com/work/editions/1234567\" would be \"1234567\""
 msgstr ""
 
 #: bookwyrm/forms/edit_user.py:15
@@ -171,7 +241,7 @@ msgid "Author"
 msgstr ""
 
 #: bookwyrm/models/author.py:120
-#: bookwyrm/templates/book/edit/edit_book_form.html:205
+#: bookwyrm/templates/book/edit/edit_book_form.html:196
 #: bookwyrm/templates/import/user_import_status.html:155
 #: bookwyrm/templates/preferences/books.html:17
 #: bookwyrm/templates/search/layout.html:23
@@ -258,71 +328,72 @@ msgstr ""
 msgid "ISFDB ID"
 msgstr ""
 
-#: bookwyrm/models/book.py:482
+#: bookwyrm/models/book.py:483
 msgid "LCCN"
 msgstr ""
 
-#: bookwyrm/models/book.py:531
+#: bookwyrm/models/book.py:532
 msgid "Audiobook"
 msgstr ""
 
-#: bookwyrm/models/book.py:532
+#: bookwyrm/models/book.py:533
 msgid "eBook"
 msgstr ""
 
-#: bookwyrm/models/book.py:533
+#: bookwyrm/models/book.py:534
 msgid "Graphic novel"
 msgstr ""
 
-#: bookwyrm/models/book.py:534
+#: bookwyrm/models/book.py:535
 msgid "Hardcover"
 msgstr ""
 
-#: bookwyrm/models/book.py:535
+#: bookwyrm/models/book.py:536
 msgid "Paperback"
 msgstr ""
 
-#: bookwyrm/models/book.py:544 bookwyrm/models/book.py:551
-#: bookwyrm/models/book.py:557 bookwyrm/models/book.py:562
-#: bookwyrm/models/book.py:567 bookwyrm/models/book.py:585
-#: bookwyrm/models/book.py:591 bookwyrm/models/book.py:596
+#: bookwyrm/models/book.py:545 bookwyrm/models/book.py:552
+#: bookwyrm/models/book.py:558 bookwyrm/models/book.py:563
+#: bookwyrm/models/book.py:568 bookwyrm/models/book.py:586
+#: bookwyrm/models/book.py:592 bookwyrm/models/book.py:597
 #, python-format
 msgid "%(value)s doesn't look like an ISBN"
 msgstr ""
 
-#: bookwyrm/models/book.py:573 bookwyrm/models/book.py:613
+#: bookwyrm/models/book.py:574 bookwyrm/models/book.py:614
 #, python-format
 msgid "%(value)s doesn't have correct ISBN checksum, we expected %(check_version)s"
 msgstr ""
 
-#: bookwyrm/models/book.py:638
+#: bookwyrm/models/book.py:639
 msgid "ISBN 10"
 msgstr ""
 
-#: bookwyrm/models/book.py:646
+#: bookwyrm/models/book.py:647
 msgid "ISBN 13"
 msgstr ""
 
-#: bookwyrm/models/book.py:653
+#: bookwyrm/models/book.py:654
 msgid "OCLC number"
 msgstr ""
 
-#: bookwyrm/models/book.py:701
+#: bookwyrm/models/book.py:702
 msgid "Edition"
 msgstr ""
 
-#: bookwyrm/models/book.py:702
+#: bookwyrm/models/book.py:703
 #: bookwyrm/templates/settings/manage_data/data.html:33
 #: bookwyrm/templates/settings/manage_data/merge.html:22
 msgid "Editions"
 msgstr ""
 
-#: bookwyrm/models/book.py:804
+#: bookwyrm/models/book.py:807
 msgid "Book is already in this series"
 msgstr ""
 
-#: bookwyrm/models/book.py:1001 bookwyrm/models/book.py:1002
-#: bookwyrm/templates/book/edit/edit_book_form.html:136
+#: bookwyrm/models/book.py:1004 bookwyrm/models/book.py:1005
+#: bookwyrm/templates/author/series_filter.html:6
+#: bookwyrm/templates/book/edit/edit_book_form.html:132
 #: bookwyrm/templates/settings/manage_data/data.html:55
 #: bookwyrm/templates/settings/manage_data/merge.html:50
 msgid "Series"
@@ -983,7 +1054,7 @@ msgstr ""
 #: bookwyrm/templates/annual_summary/layout.html:247
 #: bookwyrm/templates/book/series.html:22
 #: bookwyrm/templates/discover/large-book.html:22
-#: bookwyrm/templates/snippets/small-book.html:18
+#: bookwyrm/templates/snippets/small-book.html:17
 msgid "by"
 msgstr ""
 
@@ -1078,24 +1149,24 @@ msgid "View ISNI record"
 msgstr ""
 
 #: bookwyrm/templates/author/author.html:121
-#: bookwyrm/templates/book/sections/metadata.html:52
+#: bookwyrm/templates/book/sections/metadata.html:43
 msgid "View on ISFDB"
 msgstr ""
 
 #: bookwyrm/templates/author/author.html:126
 #: bookwyrm/templates/author/sync_modal.html:5
-#: bookwyrm/templates/book/sections/metadata.html:17
+#: bookwyrm/templates/book/sections/metadata.html:10
 #: bookwyrm/templates/book/sync_modal.html:5
 msgid "Load data"
 msgstr ""
 
 #: bookwyrm/templates/author/author.html:130
-#: bookwyrm/templates/book/sections/metadata.html:21
+#: bookwyrm/templates/book/sections/metadata.html:14
 msgid "View on OpenLibrary"
 msgstr ""
 
 #: bookwyrm/templates/author/author.html:145
-#: bookwyrm/templates/book/sections/metadata.html:36
+#: bookwyrm/templates/book/sections/metadata.html:28
 msgid "View on Inventaire"
 msgstr ""
 
@@ -1146,71 +1217,65 @@ msgstr ""
 msgid "Name:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:44
-#: bookwyrm/templates/book/edit/edit_book_form.html:74
-#: bookwyrm/templates/book/edit/edit_edition_form.html:115
-msgid "Separate multiple values with commas."
-msgstr ""
-
-#: bookwyrm/templates/author/edit_author.html:50
+#: bookwyrm/templates/author/edit_author.html:49
 msgid "Bio:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:56
+#: bookwyrm/templates/author/edit_author.html:55
 msgid "Wikipedia link:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:58
+#: bookwyrm/templates/author/edit_author.html:57
 msgid "Wikidata:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:62
+#: bookwyrm/templates/author/edit_author.html:61
 msgid "Website:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:67
+#: bookwyrm/templates/author/edit_author.html:66
 msgid "Birth date:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:74
+#: bookwyrm/templates/author/edit_author.html:73
 msgid "Death date:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:81
+#: bookwyrm/templates/author/edit_author.html:80
 msgid "Author Identifiers"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:84
+#: bookwyrm/templates/author/edit_author.html:83
 msgid "ISNI:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:91
-#: bookwyrm/templates/book/edit/edit_book_form.html:290
+#: bookwyrm/templates/author/edit_author.html:90
+#: bookwyrm/templates/book/edit/edit_book_form.html:281
 msgid "Openlibrary key:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:98
-#: bookwyrm/templates/book/edit/edit_book_form.html:300
+#: bookwyrm/templates/author/edit_author.html:97
+#: bookwyrm/templates/book/edit/edit_book_form.html:291
 #: bookwyrm/templates/book/edit/edit_series.html:74
 msgid "Inventaire ID:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:105
+#: bookwyrm/templates/author/edit_author.html:104
 #: bookwyrm/templates/book/editions/editions.html:106
 msgid "LibraryThing key:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:112
-#: bookwyrm/templates/book/edit/edit_book_form.html:309
+#: bookwyrm/templates/author/edit_author.html:111
+#: bookwyrm/templates/book/edit/edit_book_form.html:300
 msgid "GoodReads key:"
 msgstr ""
 
-#: bookwyrm/templates/author/edit_author.html:119
+#: bookwyrm/templates/author/edit_author.html:118
 msgid "ISFDB:"
 msgstr ""
 
 #: bookwyrm/templates/author/edit_author.html:126
-#: bookwyrm/templates/book/edit/edit_work_form.html:37
+#: bookwyrm/templates/book/edit/edit_work_form.html:31
 #: bookwyrm/templates/book/editions/editions.html:141
 msgid "BNF ID:"
 msgstr ""
@@ -1221,7 +1286,7 @@ msgid "VIAF:"
 msgstr ""
 
 #: bookwyrm/templates/author/edit_author.html:143
-#: bookwyrm/templates/book/edit/edit_book.html:198
+#: bookwyrm/templates/book/edit/edit_book.html:197
 #: bookwyrm/templates/book/file_links/add_link_modal.html:60
 #: bookwyrm/templates/book/file_links/edit_links.html:86
 #: bookwyrm/templates/book/sections/description.html:46
@@ -1247,8 +1312,8 @@ msgstr ""
 #: bookwyrm/templates/author/edit_author.html:144
 #: bookwyrm/templates/author/sync_modal.html:23
 #: bookwyrm/templates/book/cover_add_modal.html:33
-#: bookwyrm/templates/book/edit/edit_book.html:200
-#: bookwyrm/templates/book/edit/edit_book.html:203
+#: bookwyrm/templates/book/edit/edit_book.html:199
+#: bookwyrm/templates/book/edit/edit_book.html:202
 #: bookwyrm/templates/book/file_links/add_link_modal.html:59
 #: bookwyrm/templates/book/file_links/verification_modal.html:26
 #: bookwyrm/templates/book/sections/description.html:47
@@ -1270,14 +1335,25 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
+#: bookwyrm/templates/author/search_filter.html:6
+msgid "Search within books"
+msgstr ""
+
+#: bookwyrm/templates/author/series_filter.html:9
+#: bookwyrm/templates/book/editions/format_filter.html:9
+#: bookwyrm/templates/book/editions/language_filter.html:9
+#: bookwyrm/templates/shelf/shelves_filter_format.html:9
+msgid "Any"
+msgstr ""
+
 #: bookwyrm/templates/author/sync_modal.html:15
 #, python-format
 msgid "Loading data will connect to <strong>%(source_name)s</strong> and check for any metadata about this author which aren't present here. Existing metadata will not be overwritten."
 msgstr ""
 
 #: bookwyrm/templates/author/sync_modal.html:24
-#: bookwyrm/templates/book/edit/edit_book.html:181
-#: bookwyrm/templates/book/edit/edit_series.html:104
+#: bookwyrm/templates/book/edit/edit_book.html:180
+#: bookwyrm/templates/book/edit/edit_series.html:105
 #: bookwyrm/templates/book/sync_modal.html:24
 #: bookwyrm/templates/groups/members.html:29
 #: bookwyrm/templates/landing/force_password_reset.html:94
@@ -1332,21 +1408,21 @@ msgid "OCLC Number:"
 msgstr ""
 
 #: bookwyrm/templates/book/book_identifiers.html:32
-#: bookwyrm/templates/book/edit/edit_edition_form.html:85
+#: bookwyrm/templates/book/edit/edit_edition_form.html:86
 #: bookwyrm/templates/book/editions/editions.html:113
 #: bookwyrm/templates/rss/edition.html:7
 msgid "ASIN:"
 msgstr ""
 
 #: bookwyrm/templates/book/book_identifiers.html:39
-#: bookwyrm/templates/book/edit/edit_edition_form.html:94
+#: bookwyrm/templates/book/edit/edit_edition_form.html:95
 #: bookwyrm/templates/book/editions/editions.html:120
 #: bookwyrm/templates/rss/edition.html:8
 msgid "Audible ASIN:"
 msgstr ""
 
 #: bookwyrm/templates/book/book_identifiers.html:46
-#: bookwyrm/templates/book/edit/edit_book_form.html:318
+#: bookwyrm/templates/book/edit/edit_book_form.html:309
 #: bookwyrm/templates/book/edit/edit_series.html:80
 #: bookwyrm/templates/book/editions/editions.html:127
 #: bookwyrm/templates/rss/edition.html:9
@@ -1360,12 +1436,12 @@ msgid "GoodReads:"
 msgstr ""
 
 #: bookwyrm/templates/book/book_identifiers.html:60
-#: bookwyrm/templates/book/edit/edit_book_form.html:327
+#: bookwyrm/templates/book/edit/edit_book_form.html:318
 msgid "Finna ID:"
 msgstr ""
 
 #: bookwyrm/templates/book/book_identifiers.html:67
-#: bookwyrm/templates/book/edit/edit_book_form.html:336
+#: bookwyrm/templates/book/edit/edit_book_form.html:327
 msgid "Libris ID:"
 msgstr ""
 
@@ -1374,12 +1450,12 @@ msgid "Add cover"
 msgstr ""
 
 #: bookwyrm/templates/book/cover_add_modal.html:17
-#: bookwyrm/templates/book/edit/edit_book_form.html:263
+#: bookwyrm/templates/book/edit/edit_book_form.html:254
 msgid "Upload cover:"
 msgstr ""
 
 #: bookwyrm/templates/book/cover_add_modal.html:23
-#: bookwyrm/templates/book/edit/edit_book_form.html:269
+#: bookwyrm/templates/book/edit/edit_book_form.html:260
 msgid "Load cover from URL:"
 msgstr ""
 
@@ -1443,48 +1519,48 @@ msgid "External author"
 msgstr ""
 
 #: bookwyrm/templates/book/edit/edit_book.html:95
-#: bookwyrm/templates/book/edit/edit_book.html:102
+#: bookwyrm/templates/book/edit/edit_book.html:100
 #, python-format
 msgid "Author of <em>%(book_title)s</em>"
 msgid_plural "Author of <em>%(book_title)s</em></a> and more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: bookwyrm/templates/book/edit/edit_book.html:113
+#: bookwyrm/templates/book/edit/edit_book.html:111
 msgid "Create new author"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book.html:123
+#: bookwyrm/templates/book/edit/edit_book.html:121
 #, python-format
 msgid "Creating a new author: %(name)s"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book.html:131
+#: bookwyrm/templates/book/edit/edit_book.html:129
 msgid "Is this an edition of an existing work?"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book.html:139
+#: bookwyrm/templates/book/edit/edit_book.html:137
 msgid "This is a new work"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book.html:150
+#: bookwyrm/templates/book/edit/edit_book.html:148
 msgid "Are you sure this is a new series? The following series have similar names and a matching author."
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book.html:156
+#: bookwyrm/templates/book/edit/edit_book.html:154
 msgid "Is this book part of one of these series?"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book.html:168
+#: bookwyrm/templates/book/edit/edit_book.html:167
 msgid "This is a new series"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book.html:173
+#: bookwyrm/templates/book/edit/edit_book.html:172
 msgid "Creating a new series"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book.html:183
-#: bookwyrm/templates/book/edit/edit_series.html:106
+#: bookwyrm/templates/book/edit/edit_book.html:182
+#: bookwyrm/templates/book/edit/edit_series.html:107
 #: bookwyrm/templates/feed/status.html:17
 #: bookwyrm/templates/guided_tour/book.html:44
 #: bookwyrm/templates/guided_tour/book.html:68
@@ -1543,10 +1619,6 @@ msgstr ""
 msgid "Sort Title:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:43
-msgid "Sort titles remove words like \\"
-msgstr ""
-
 #: bookwyrm/templates/book/edit/edit_book_form.html:51
 msgid "Subtitle:"
 msgstr ""
@@ -1561,97 +1633,89 @@ msgstr ""
 msgid "Languages:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:82
+#: bookwyrm/templates/book/edit/edit_book_form.html:78
 msgid "Subjects:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:86
+#: bookwyrm/templates/book/edit/edit_book_form.html:82
 msgid "Add subject"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:104
+#: bookwyrm/templates/book/edit/edit_book_form.html:100
 msgid "Remove subject"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:127
+#: bookwyrm/templates/book/edit/edit_book_form.html:123
 msgid "Add Another Subject"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:144
+#: bookwyrm/templates/book/edit/edit_book_form.html:140
 #: bookwyrm/templates/book/series.html:12
 #: bookwyrm/templates/book/series.html:13
 msgid "Edit Series"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:147
-msgid "To edit details of a series itself, click the series name"
-msgstr ""
-
-#: bookwyrm/templates/book/edit/edit_book_form.html:156
+#: bookwyrm/templates/book/edit/edit_book_form.html:150
 #: bookwyrm/templates/snippets/create_status/quotation.html:31
 msgid "Position:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:170
+#: bookwyrm/templates/book/edit/edit_book_form.html:164
 #, python-format
 msgid "Remove this book from <em>%(series_name)s</em>"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:181
+#: bookwyrm/templates/book/edit/edit_book_form.html:175
 msgid "Add Series"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:184
+#: bookwyrm/templates/book/edit/edit_book_form.html:178
 msgid "Series name:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:192
-#: bookwyrm/templates/book/edit/edit_series.html:95
+#: bookwyrm/templates/book/edit/edit_book_form.html:186
+#: bookwyrm/templates/book/edit/edit_series.html:96
 msgid "Series position:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:195
-msgid "This field was previously called \"Series number\""
-msgstr ""
-
-#: bookwyrm/templates/book/edit/edit_book_form.html:216
+#: bookwyrm/templates/book/edit/edit_book_form.html:207
 #, python-format
 msgid "Remove %(name)s"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:219
+#: bookwyrm/templates/book/edit/edit_book_form.html:210
 #, python-format
 msgid "Author page for %(name)s"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:227
+#: bookwyrm/templates/book/edit/edit_book_form.html:218
 msgid "Add Authors:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:230
-#: bookwyrm/templates/book/edit/edit_book_form.html:233
+#: bookwyrm/templates/book/edit/edit_book_form.html:221
+#: bookwyrm/templates/book/edit/edit_book_form.html:224
 msgid "Add Author"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:231
-#: bookwyrm/templates/book/edit/edit_book_form.html:234
+#: bookwyrm/templates/book/edit/edit_book_form.html:222
+#: bookwyrm/templates/book/edit/edit_book_form.html:225
 msgid "Jane Doe"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:240
+#: bookwyrm/templates/book/edit/edit_book_form.html:231
 msgid "Add Another Author"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:250
+#: bookwyrm/templates/book/edit/edit_book_form.html:241
 #: bookwyrm/templates/shelf/shelf.html:155
 msgid "Cover"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:284
+#: bookwyrm/templates/book/edit/edit_book_form.html:275
 msgid "Book Identifiers"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_book_form.html:345
+#: bookwyrm/templates/book/edit/edit_book_form.html:336
 msgid "LibraryThing ID:"
 msgstr ""
 
@@ -1659,49 +1723,46 @@ msgstr ""
 msgid "This is an <strong>edition</strong>, it should represent a specific publication of a book."
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:12
-msgid "Openlibrary keys for editions should end in \\"
-msgstr ""
-
-#: bookwyrm/templates/book/edit/edit_edition_form.html:19
+#: bookwyrm/templates/book/edit/edit_edition_form.html:17
 msgid "Physical Properties"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:26
+#: bookwyrm/templates/book/edit/edit_edition_form.html:24
 #: bookwyrm/templates/book/editions/format_filter.html:6
+#: bookwyrm/templates/shelf/shelves_filter_format.html:6
 msgid "Format:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:36
+#: bookwyrm/templates/book/edit/edit_edition_form.html:34
 msgid "Format details:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:47
+#: bookwyrm/templates/book/edit/edit_edition_form.html:45
 msgid "Pages:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:60
+#: bookwyrm/templates/book/edit/edit_edition_form.html:58
 #: bookwyrm/templates/rss/edition.html:5
 msgid "ISBN 13:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:68
+#: bookwyrm/templates/book/edit/edit_edition_form.html:67
 msgid "ISBN 10:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:106
+#: bookwyrm/templates/book/edit/edit_edition_form.html:107
 msgid "Publication"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:111
+#: bookwyrm/templates/book/edit/edit_edition_form.html:112
 msgid "Publisher:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:123
+#: bookwyrm/templates/book/edit/edit_edition_form.html:121
 msgid "First published date:"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_edition_form.html:131
+#: bookwyrm/templates/book/edit/edit_edition_form.html:129
 msgid "Published date:"
 msgstr ""
 
@@ -1744,21 +1805,13 @@ msgstr ""
 msgid "This is a <strong>work</strong>, it should represent the piece of writing published in various editions."
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_work_form.html:13
-msgid "Openlibrary keys for works should end in \\"
-msgstr ""
-
-#: bookwyrm/templates/book/edit/edit_work_form.html:19
+#: bookwyrm/templates/book/edit/edit_work_form.html:17
 msgid "The language(s) the work was originally written in"
 msgstr ""
 
-#: bookwyrm/templates/book/edit/edit_work_form.html:25
+#: bookwyrm/templates/book/edit/edit_work_form.html:23
 #: bookwyrm/templates/book/editions/editions.html:99
 msgid "LCCN:"
-msgstr ""
-
-#: bookwyrm/templates/book/edit/edit_work_form.html:30
-msgid "Library of Congress Control Number"
 msgstr ""
 
 #: bookwyrm/templates/book/editions/editions.html:5
@@ -1800,13 +1853,8 @@ msgstr ""
 msgid "Can't find the edition you're looking for?"
 msgstr ""
 
-#: bookwyrm/templates/book/editions/editions.html:224
+#: bookwyrm/templates/book/editions/editions.html:225
 msgid "Add another edition"
-msgstr ""
-
-#: bookwyrm/templates/book/editions/format_filter.html:9
-#: bookwyrm/templates/book/editions/language_filter.html:9
-msgid "Any"
 msgstr ""
 
 #: bookwyrm/templates/book/editions/language_filter.html:6
@@ -2019,11 +2067,11 @@ msgstr ""
 msgid "Create new list..."
 msgstr ""
 
-#: bookwyrm/templates/book/sections/metadata.html:60
+#: bookwyrm/templates/book/sections/metadata.html:50
 msgid "View on Finna"
 msgstr ""
 
-#: bookwyrm/templates/book/sections/metadata.html:76
+#: bookwyrm/templates/book/sections/metadata.html:65
 msgid "View on Libris"
 msgstr ""
 
@@ -4354,6 +4402,7 @@ msgid "Saved Lists"
 msgstr ""
 
 #: bookwyrm/templates/lists/lists_filter/search_author_filter.html:6
+#: bookwyrm/templates/shelf/shelves_filter_author.html:6
 msgid "Search authors"
 msgstr ""
 
@@ -7849,7 +7898,7 @@ msgid "Edit Shelf"
 msgstr ""
 
 #: bookwyrm/templates/shelf/shelf.html:46
-#: bookwyrm/templatetags/shelf_tags.py:14 bookwyrm/views/shelf/shelf.py:62
+#: bookwyrm/templatetags/shelf_tags.py:14 bookwyrm/views/shelf/shelf.py:61
 msgid "All books"
 msgstr ""
 
