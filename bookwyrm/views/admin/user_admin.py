@@ -126,6 +126,7 @@ class ActivateUserAdmin(View):
 )
 class Remove2FAAdmin(View):
     """Manually remove a user's two factor authentication"""
+
     def post(self, request, user_id):
         """activate user"""
         user = get_object_or_404(models.User, id=user_id, local=True)

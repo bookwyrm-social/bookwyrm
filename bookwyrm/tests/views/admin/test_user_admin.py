@@ -108,7 +108,7 @@ class UserAdminViews(TestCase):
         )
 
     def test_user_admin_remove_2fa(self):
-        """ Admin can remove 2FA for a user"""
+        """Admin can remove 2FA for a user"""
         self.user_user.two_factor_auth = True
         self.user_user.save(broadcast=False)
 
@@ -121,7 +121,7 @@ class UserAdminViews(TestCase):
         self.assertFalse(self.user_user.two_factor_auth)
 
     def test_user_admin_remove_2fa_permission_denied(self):
-        """ Admin can remove 2FA for a user"""
+        """Admin can remove 2FA for a user"""
         self.user_user.two_factor_auth = True
         self.user_user.save(broadcast=False)
 
