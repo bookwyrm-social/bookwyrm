@@ -220,6 +220,9 @@ def remove_member(request):
     """remove a member from the group"""
     group = get_object_or_404(models.Group, id=request.POST.get("group"))
     user = get_user_from_username(request.user, request.POST["user"])
+    # remover must be self or group owner
+    if request.user not in [request.user, group.user]:
+        return HttpResponseBadRequest()
 
     # you can't be removed from your own group
     if user == group.user:

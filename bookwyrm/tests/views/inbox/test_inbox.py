@@ -22,7 +22,7 @@ class Inbox(TestCase):
         self.create_json = {
             "id": "hi",
             "type": "Create",
-            "actor": "hi",
+            "actor": "https://testserver/user/mouse",
             "to": ["https://www.w3.org/ns/activitystreams#public"],
             "cc": ["https://example.com/user/mouse/followers"],
             "object": {},
@@ -103,11 +103,35 @@ class Inbox(TestCase):
             mock_valid.return_value = True
             self.assertIsInstance(result, HttpResponseNotFound)
 
+    def test_inbox_does_not_own_object(self):
+        """make sure the object is local to the sender"""
+        activity = self.create_json
+        activity["object"] = {
+            "id": "https://example.com/list/23",
+            "type": "BookList",
+            "totalItems": 1,
+            "first": "https://example.com/list/22?page=1",
+            "last": "https://example.com/list/22?page=1",
+            "name": "Test List",
+            "owner": "https://example.com/user/mouse",
+            "to": ["https://www.w3.org/ns/activitystreams#Public"],
+            "cc": ["https://example.com/user/mouse/followers"],
+            "summary": "summary text",
+            "curation": "curated",
+            "@context": "https://www.w3.org/ns/activitystreams",
+        }
+        with patch("bookwyrm.views.inbox.has_valid_signature") as mock_valid:
+            mock_valid.return_value = True
+            result = self.client.post(
+                "/inbox", json.dumps(activity), content_type="application/json"
+            )
+        self.assertEqual(result.status_code, 403)
+
     def test_inbox_success(self):
         """a known type, for which we start a task"""
         activity = self.create_json
         activity["object"] = {
-            "id": "https://example.com/list/22",
+            "id": "https://testserver/list/22",
             "type": "BookList",
             "totalItems": 1,
             "first": "https://example.com/list/22?page=1",
