@@ -26,6 +26,7 @@ from bookwyrm.views.helpers import (
     is_api_request,
     maybe_redirect_local_path,
     redirect_to_referer,
+    search_within_queryset,
 )
 
 
@@ -53,6 +54,22 @@ class List(View):
 
         items = blocked_book_filter(items, "Edition", request.user)
         items = sort_list(request, items)
+        if query := request.GET.get("q"):
+            items = search_within_queryset(
+                items,
+                query,
+                searchable_fields=[
+                    "edition__authors__name",
+                    "edition__title",
+                    "edition__physical_format",
+                    "edition__isbn_10",
+                    "edition__isbn_13",
+                    "edition__oclc_number",
+                    "edition__asin",
+                    "edition__aasin",
+                    "edition__isfdb",
+                ],
+            )
 
         paginated = Paginator(items, PAGE_LENGTH)
 
@@ -181,6 +198,7 @@ def sort_list(request, items):
 def save_list(request, list_id):
     """save a list"""
     book_list = get_object_or_404(models.List, id=list_id)
+    book_list.raise_visible_to_user(request.user)
     request.user.saved_lists.add(book_list)
     return redirect_to_referer(request, "list", list_id)
 
@@ -190,6 +208,7 @@ def save_list(request, list_id):
 def unsave_list(request, list_id):
     """unsave a list"""
     book_list = get_object_or_404(models.List, id=list_id)
+    book_list.raise_visible_to_user(request.user)
     request.user.saved_lists.remove(book_list)
     return redirect_to_referer(request, "list", list_id)
 
@@ -289,6 +308,7 @@ def set_book_position(request, list_item_id):
         return HttpResponseBadRequest("position cannot be less than 1")
 
     book_list = list_item.book_list
+    book_list.raise_not_editable(request.user)
 
     # the max position to which a book may be set is the highest order for
     # books which are approved

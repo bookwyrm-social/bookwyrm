@@ -472,6 +472,7 @@ class Work(OrderedCollectionPageMixin, Book):
     pending_merge_target = models.ForeignKey(
         "Work", related_name="merge_target", on_delete=models.PROTECT, null=True
     )
+    popularity_count = models.IntegerField(default=0)
 
     # library of congress catalog control number
     lccn = fields.CharField(
@@ -488,7 +489,7 @@ class Work(OrderedCollectionPageMixin, Book):
 
         # set rank
         for edition in self.editions.all():
-            edition.save()
+            edition.save(update_fields=["edition_rank"], broadcast=False)
 
     @property
     def default_edition(self) -> "Edition":
@@ -708,13 +709,7 @@ class Edition(Book):
         like an isbn for an edition"""
         filters = []
         # grabs all the data from the model to create django queryset filters
-        for field in cls._meta.get_fields():
-            if (
-                not hasattr(field, "deduplication_field")
-                or not field.deduplication_field
-            ):
-                continue
-
+        for field in cls.deduplication_fields():
             value = data.get(field.get_activitypub_field())
             if not value:
                 continue
@@ -773,9 +768,11 @@ class Edition(Book):
         return match.first()
 
     @property
-    def hyphenated_isbn13(self) -> str:
+    def display_isbn(self) -> str:
         """generate the hyphenated version of the ISBN-13"""
-        return hyphenator.hyphenate(self.isbn_13)
+        if self.isbn_13:
+            return hyphenator.hyphenate(self.isbn_13)
+        return self.isbn_10
 
     def get_rank(self) -> int:
         """calculate how complete the data is on this edition"""
@@ -975,9 +972,6 @@ class Series(OrderedCollectionMixin, BookDataModel):
         "Series", related_name="merge_target", on_delete=models.PROTECT, null=True
     )
 
-    user = fields.ForeignKey(
-        "User", on_delete=models.PROTECT, activitypub_field="actor", related_name="+"
-    )  # for broadcast, should always be instance user but we can't set that here
     name = fields.TextField(max_length=255)
     alternative_names = fields.ArrayField(
         fields.CharField(max_length=255), blank=True, default=list
