@@ -34,14 +34,9 @@ class BaseActivity(TestCase):
     @classmethod
     def setUpTestData(cls):
         """we're probably going to re-use this so why copy/paste"""
-        with (
-            patch("bookwyrm.suggested_users.rerank_suggestions_task.delay"),
-            patch("bookwyrm.activitystreams.populate_stream_task.delay"),
-            patch("bookwyrm.lists_stream.populate_lists_task.delay"),
-        ):
-            cls.user = models.User.objects.create_user(
-                "mouse", "mouse@mouse.mouse", "mouseword", local=True, localname="mouse"
-            )
+        cls.user = models.User.objects.create_user(
+            "mouse", "mouse@mouse.mouse", "mouseword", local=True, localname="mouse"
+        )
         cls.user.remote_id = "http://example.com/a/b"
         cls.user.save(broadcast=False, update_fields=["remote_id"])
 
@@ -186,18 +181,13 @@ class BaseActivity(TestCase):
     @responses.activate
     def test_to_model_image(self, *_):
         """update an image field"""
-        activity = activitypub.Person(
-            id=self.user.remote_id,
-            name="New Name",
-            preferredUsername="mouse",
-            inbox="http://www.com/",
-            outbox="http://www.com/",
-            followers="",
-            summary="",
-            publicKey={"id": "hi", "owner": self.user.remote_id, "publicKeyPem": "hi"},
-            endpoints={},
-            icon={"type": "Document", "url": "http://www.example.com/image.jpg"},
-        )
+        datafile = pathlib.Path(__file__).parent.joinpath("../data/ap_user.json")
+        user_data = json.loads(datafile.read_bytes())
+        user_data["icon"] = {
+            "type": "Document",
+            "url": "http://www.example.com/image.jpg",
+        }
+        activity = activitypub.Person(**user_data)
 
         responses.add(
             responses.GET,
@@ -214,8 +204,11 @@ class BaseActivity(TestCase):
         with patch("bookwyrm.models.activitypub_mixin.broadcast_task.apply_async"):
             activity.to_model(model=models.User, instance=self.user)
         self.assertIsNotNone(self.user.avatar.file)
-        self.assertEqual(self.user.name, "New Name")
-        self.assertEqual(self.user.key_pair.public_key, "hi")
+        self.assertEqual(self.user.name, "MOUSE?? MOUSE!!")
+        self.assertEqual(
+            self.user.key_pair.public_key,
+            "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC6QisDrjOQvkRo/MqNmSYPwqtt\nCxg/8rCW+9jKbFUKvqjTeKVotEE85122v/DCvobCCdfQuYIFdVMk+dB1xJ0iPGPg\nyU79QHY22NdV9mFKA2qtXVVxb5cxpA4PlwOHM6PM/k8B+H09OUrop2aPUAYwy+vg\n+MXyz8bAXrIS1kq6fQIDAQAB\n-----END PUBLIC KEY-----",
+        )
 
     def test_to_model_many_to_many(self, *_):
         """annoying that these all need special handling"""

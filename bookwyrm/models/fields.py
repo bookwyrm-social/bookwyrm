@@ -2,6 +2,7 @@
 
 from dataclasses import MISSING
 from datetime import datetime
+from decimal import Decimal
 import re
 from uuid import uuid4
 from urllib.parse import urljoin
@@ -11,6 +12,7 @@ from dateutil.parser import ParserError
 from django.contrib.postgres.fields import ArrayField as DjangoArrayField
 from django.contrib.postgres.fields import CICharField as DjangoCICharField
 from django.core.exceptions import ValidationError
+from django.core.validators import DecimalValidator
 from django.db import models
 from django.forms import ClearableFileInput, ImageField as DjangoImageField
 from django.utils import timezone
@@ -47,15 +49,6 @@ def validate_localname(value):
         )
 
 
-def validate_username(value):
-    """make sure usernames look okay"""
-    if not re.match(r"^[A-Za-z\-_\.0-9]+@[A-Za-z\-_\.0-9]+\.[a-z]{2,}$", value):
-        raise ValidationError(
-            _("%(value)s is not a valid username"),
-            params={"value": value},
-        )
-
-
 class ActivitypubFieldMixin:
     """make a database field serializable"""
 
@@ -65,8 +58,10 @@ class ActivitypubFieldMixin:
         activitypub_field=None,
         activitypub_wrapper=None,
         deduplication_field=False,
+        validators=None,
         **kwargs,
     ):
+        self.validators = [] if not validators else validators
         self.deduplication_field = deduplication_field
         if activitypub_wrapper:
             self.activitypub_wrapper = activitypub_field
@@ -95,6 +90,10 @@ class ActivitypubFieldMixin:
             return False
 
         for validator in self.validators:
+            # the decimal validator takes `decimal_places` with no default value
+            if isinstance(validator, DecimalValidator):
+                validator(Decimal(formatted))
+                continue
             validator(formatted)
 
         current_value = (
@@ -199,11 +198,14 @@ class UsernameField(ActivitypubFieldMixin, models.CharField):
 
     def __init__(self, activitypub_field="preferredUsername", **kwargs):
         self.activitypub_field = activitypub_field
+
+        # the user's domain is added during save, which is why we use the localnames
+        # validator instead of a full username validator
         super(ActivitypubFieldMixin, self).__init__(
             _("username"),
             max_length=150,
             unique=True,
-            validators=[validate_username],
+            validators=[validate_localname],
             error_messages={
                 "unique": _("A user with that username already exists."),
             },
