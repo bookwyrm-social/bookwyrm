@@ -22,7 +22,7 @@ class Inbox(TestCase):
         self.create_json = {
             "id": "hi",
             "type": "Create",
-            "actor": "https:/testserver/user/mouse",
+            "actor": "https://testserver/user/mouse",
             "to": ["https://www.w3.org/ns/activitystreams#public"],
             "cc": ["https://example.com/user/mouse/followers"],
             "object": {},
