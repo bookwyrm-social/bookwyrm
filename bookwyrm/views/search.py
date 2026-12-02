@@ -82,7 +82,10 @@ def book_search(request):
     if request.user.is_authenticated:
         blocked = request.user.blocked_books.values_list("id", flat=True)
         cleaned_results = list(
-            filter(lambda b: b.parent_work.id not in blocked, local_results)
+            filter(
+                lambda b: b.parent_work and b.parent_work.id not in blocked,
+                local_results,
+            )
         )
 
     blocked_books_excluded = (
