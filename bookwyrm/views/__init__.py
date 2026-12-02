@@ -37,7 +37,7 @@ from .admin.email_blocklist import EmailBlocklist
 from .admin.email_config import EmailConfig
 from .admin.manage_data.duplicates import Duplicates, MergeData, ManualMerge
 from .admin.manage_data.duplicates import run_deduplication_scan_task, schedule_deduplication_scan_task, unschedule_deduplication_scan_task, schedule_deduplication_task, confirm_manual_merge
-from .admin.manage_data.problems import DataProblems, block_problem_merges
+from .admin.manage_data.problems import DataProblems, fix_editions, block_problem_merges
 from .admin.imports import (
     ImportList,
     disable_imports,

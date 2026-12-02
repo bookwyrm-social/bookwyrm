@@ -14,6 +14,22 @@
 {% block panel %}
 
 <section class="block content">
+    <h2 class="title is-4">{% trans "Broken editions" %}</h2>
+    <div class="box">
+        <p>
+            {% blocktrans trimmed %}
+                {{ edition_count }} edition(s) are missing a work.
+            {% endblocktrans %}
+            {% trans "Fixing these will create a new work base on the edition." %}
+        </p>
+        <form action="{% url 'settings-problems-fix-editions' %}" method="POST" name="fix-editions">
+            {% csrf_token %}
+            <button type="submit" class="button" {% if not edition_count %}disabled{% endif %}>{% trans "Fix editions" %}</button>
+        </form>
+    </div>
+</section>
+
+<section class="block content">
     <h2 class="title is-4">{% trans "Wrong length ISBNs" %}</h2>
     <div class="box">
         {% if isbn_length.exists %}

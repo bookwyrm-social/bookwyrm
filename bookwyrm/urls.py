@@ -465,6 +465,11 @@ urlpatterns = [
         name="settings-problems",
     ),
     re_path(
+        r"^settings/data-quality/problems/fix-editions/?$",
+        views.fix_editions,
+        name="settings-problems-fix-editions",
+    ),
+    re_path(
         r"^settings/data-quality/problems/block-merge/?$",
         views.block_problem_merges,
         name="settings-problems-block-merge",

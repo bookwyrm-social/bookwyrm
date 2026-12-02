@@ -73,3 +73,23 @@ class ProblemsViews(TestCase):
         self.assertTrue(bad_both in results)
         self.assertTrue(both_13 in results)
         self.assertFalse(fine in results)
+
+    def test_fix_editions(self):
+        """Repair all broken editions"""
+        models.Edition.objects.create(title="busted")
+        models.Edition.objects.create(title="busted")
+        models.Edition.objects.create(title="busted")
+        self.assertEqual(
+            models.Edition.objects.filter(parent_work__isnull=True).count(), 3
+        )
+
+        view = views.fix_editions
+        request = self.factory.post("")
+        request.user = self.local_user
+
+        result = view(request)
+        self.assertEqual(result.status_code, 302)
+
+        self.assertEqual(
+            models.Edition.objects.filter(parent_work__isnull=True).count(), 0
+        )

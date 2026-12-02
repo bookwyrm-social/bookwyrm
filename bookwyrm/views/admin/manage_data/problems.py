@@ -27,6 +27,9 @@ class DataProblems(View):
         # series with blank names, and authors with no books
         isbn_length = get_invalid_isbns()
         data = {
+            "edition_count": models.Edition.objects.filter(
+                parent_work__isnull=True
+            ).count(),
             "isbn_length": isbn_length,
             "isbn_length_dupes_unblocked": isbn_length.filter(
                 merge_target__isnull=False, prevent_automatic_merge=False
@@ -37,6 +40,15 @@ class DataProblems(View):
         }
 
         return TemplateResponse(request, "settings/manage_data/problems.html", data)
+
+
+@require_POST
+@permission_required("bookwyrm.manage_data", raise_exception=True)
+def fix_editions(request):
+    """prevent automatic merge of books with invalid ISBNs"""
+    for edition in models.Edition.objects.filter(parent_work__isnull=True):
+        edition.repair()
+    return redirect("settings-problems")
 
 
 @require_POST
