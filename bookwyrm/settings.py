@@ -581,3 +581,6 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = env.int("DATA_UPLOAD_MAX_MEMORY_MiB", 100) << 20
 
 
 UPLOAD_IMAGE_DIMENSIONS = env.list("UPLOAD_IMAGE_DIMENSIONS", [400, 1200], subcast=int)
+
+# Maximum number of items included in the RSS feeds
+RSS_FEED_LIMIT = env.int("RSS_FEED_LIMIT", 50)

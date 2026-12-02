@@ -4,11 +4,10 @@ from django.contrib.syndication.views import Feed
 from django.template.loader import get_template
 from django.utils.translation import gettext_lazy as _
 from django.shortcuts import get_object_or_404
+from django.conf import settings
 from ..models import Review, Quotation, Comment
 
 from .helpers import get_user_from_username
-
-RSS_FEED_LIMIT = 50
 
 
 class RssFeed(Feed):
@@ -44,7 +43,7 @@ class RssFeed(Feed):
             .filter(
                 privacy__in=["public", "unlisted"],
             )
-            .order_by("-published_date")[:RSS_FEED_LIMIT]
+            .order_by("-published_date")[: settings.RSS_FEED_LIMIT]
         )
 
     def item_link(self, item):
@@ -87,7 +86,7 @@ class RssReviewsOnlyFeed(Feed):
         return Review.objects.filter(
             user=obj,
             privacy__in=["public", "unlisted"],
-        ).order_by("-published_date")[:RSS_FEED_LIMIT]
+        ).order_by("-published_date")[: settings.RSS_FEED_LIMIT]
 
     def item_link(self, item):
         """link to the status"""
@@ -129,7 +128,7 @@ class RssQuotesOnlyFeed(Feed):
         return Quotation.objects.filter(
             user=obj,
             privacy__in=["public", "unlisted"],
-        ).order_by("-published_date")[:RSS_FEED_LIMIT]
+        ).order_by("-published_date")[: settings.RSS_FEED_LIMIT]
 
     def item_link(self, item):
         """link to the status"""
@@ -171,7 +170,7 @@ class RssCommentsOnlyFeed(Feed):
         return Comment.objects.filter(
             user=obj,
             privacy__in=["public", "unlisted"],
-        ).order_by("-published_date")[:RSS_FEED_LIMIT]
+        ).order_by("-published_date")[: settings.RSS_FEED_LIMIT]
 
     def item_link(self, item):
         """link to the status"""
@@ -220,7 +219,7 @@ class RssShelfFeed(Feed):
 
     def items(self, obj):
         """the user's activity feed"""
-        return obj.books.order_by("-shelfbook__shelved_date")[:RSS_FEED_LIMIT]
+        return obj.books.order_by("-shelfbook__shelved_date")[: settings.RSS_FEED_LIMIT]
 
     def item_link(self, item):
         """link to the status"""
