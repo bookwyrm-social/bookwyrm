@@ -3,7 +3,6 @@
 import json
 import re
 import logging
-from urllib.parse import urlparse
 
 import requests
 
@@ -70,9 +69,6 @@ class Inbox(View):
                 return HttpResponse()
             return HttpResponse(status=401)
 
-        # ensure that the object is in the owners purview
-        raise_is_not_owner(request, activity_json)
-
         sometimes_async_activity_task(activity_json)
         return HttpResponse()
 
@@ -109,29 +105,6 @@ def raise_is_blocked_activity(activity_json):
     # check if we have blocked the whole server
     if models.FederatedServer.is_blocked(actor):
         logger.debug("%s is blocked, denying request based on actor", actor)
-        raise PermissionDenied()
-
-
-def raise_is_not_owner(request, activity_json):
-    """make sure that the object domain matches the sender domain"""
-    # these will raise error if they are malformed
-    actor_id = activity_json.get("actor")
-    actor_domain = urlparse(actor_id).hostname
-
-    activity_object = activity_json.get("object")
-    if isinstance(activity_object, dict):
-        object_id = activity_object.get("id")
-    elif isinstance(activity_object, str):
-        object_id = activity_object
-    else:
-        raise BadRequest()
-    object_domain = urlparse(object_id).hostname
-
-    if object_domain in ["", None] or actor_domain in ["", None]:
-        raise BadRequest()
-
-    host = request.get_host()
-    if host != actor_domain or host != object_domain or actor_domain != object_domain:
         raise PermissionDenied()
 
 
