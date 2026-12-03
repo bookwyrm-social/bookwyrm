@@ -69,19 +69,18 @@ class Signature(TestCase):
     def send(self, signature, now, data, digest):
         """test request"""
         client = Client()
-        with patch("bookwyrm.views.inbox.raise_is_not_owner"):
-            return client.post(
-                urlsplit(self.rat.inbox).path,
-                data=data,
-                content_type="application/json",
-                headers={
-                    "date": now,
-                    "signature": signature,
-                    "digest": digest,
-                    "content-type": "application/activity+json; charset=utf-8",
-                    "host": NETLOC,
-                },
-            )
+        return client.post(
+            urlsplit(self.rat.inbox).path,
+            data=data,
+            content_type="application/json",
+            headers={
+                "date": now,
+                "signature": signature,
+                "digest": digest,
+                "content-type": "application/activity+json; charset=utf-8",
+                "host": NETLOC,
+            },
+        )
 
     def send_test_request(
         self, sender, signer=None, send_data=None, digest=None, date=None
