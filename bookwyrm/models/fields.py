@@ -51,6 +51,15 @@ def validate_localname(value: str) -> None:
         )
 
 
+def validate_username(value: str) -> None:
+    """make sure usernames look okay"""
+    if not re.match(r"^[A-Za-z\-_\.0-9]+(@[A-Za-z\-_\.0-9]+\.[a-z]{2,})?$", value):
+        raise ValidationError(
+            _("%(value)s is not a valid username"),
+            params={"value": value},
+        )
+
+
 class ActivitypubFieldMixin:
     """make a database field serializable"""
 
@@ -217,13 +226,11 @@ class UsernameField(ActivitypubFieldMixin, models.CharField):
     def __init__(self, activitypub_field: str = "preferredUsername", **kwargs):
         self.activitypub_field = activitypub_field
 
-        # the user's domain is added during save, which is why we use the localnames
-        # validator instead of a full username validator
         super(ActivitypubFieldMixin, self).__init__(
             _("username"),
             max_length=150,
             unique=True,
-            validators=[validate_localname],
+            validators=[validate_username],
             error_messages={
                 "unique": _("A user with that username already exists."),
             },
