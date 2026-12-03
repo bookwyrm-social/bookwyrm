@@ -16,6 +16,7 @@ chunked_transfer_encoding on;
 
 # store responses to anonymous users for up to 1 minute
 proxy_cache bookwyrm_cache;
+proxy_cache_valid 403 0s;
 proxy_cache_valid any 1m;
 add_header X-Cache-Status $upstream_cache_status;
 
@@ -49,10 +50,6 @@ location /.within.website/x/cmd/anubis/ {
     proxy_pass http://anubis;
 }
 
-location =/ {
-    proxy_cache off;
-    proxy_pass http://anubis;
-}
 # end of anubis locations
 
 
