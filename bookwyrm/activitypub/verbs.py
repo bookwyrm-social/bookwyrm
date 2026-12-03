@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 from django.apps import apps
 from django.core.exceptions import PermissionDenied
 
+from bookwyrm.settings import DOMAIN
 from .base_activity import (
     ActivityObject,
     ActivitySerializerError,
@@ -14,7 +15,6 @@ from .base_activity import (
     resolve_remote_id,
 )
 from .ordered_collection import CollectionItem
-from bookwyrm.settings import DOMAIN
 
 
 @dataclass(init=False)

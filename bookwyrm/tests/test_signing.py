@@ -251,3 +251,9 @@ class Signature(TestCase):
                 self.remote_user, date=http_date(time.time() - 301)
             )
             self.assertEqual(response.status_code, 401)
+
+    @pytest.mark.integration
+    def test_local_signer(self):
+        """Reject incoming objects that seem to be from a local user"""
+        response = self.send_test_request(sender=self.mouse)
+        self.assertEqual(response.status_code, 403)
