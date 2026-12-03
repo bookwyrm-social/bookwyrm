@@ -38,3 +38,6 @@ bots:
         - 'headers["Cookies"].contains("anubis-auth")'
     weight:
       adjust: -10
+status_codes:
+  CHALLENGE: 403
+  DENY: 403
