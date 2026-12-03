@@ -69,7 +69,12 @@ class Inbox(View):
                 return HttpResponse()
             return HttpResponse(status=401)
 
-        sometimes_async_activity_task(activity_json)
+        # ensure that the object is in the owners purview
+        activity = activitypub.parse(activity_json)
+        activity.raise_is_not_owner()
+
+        # synchronous version can use the activity. but the async version still needs json
+        sometimes_async_activity_task(activity, activity_json)
         return HttpResponse()
 
 
@@ -108,10 +113,9 @@ def raise_is_blocked_activity(activity_json):
         raise PermissionDenied()
 
 
-def sometimes_async_activity_task(activity_json):
+def sometimes_async_activity_task(activity, activity_json):
     """Sometimes we can effectively respond to a request without queuing a new task,
     and whenever that is possible, we should do it."""
-    activity = activitypub.parse(activity_json)
 
     # try resolving this activity without making any http requests
     try:
@@ -141,6 +145,13 @@ def has_valid_signature(request, activity):
         )  # don't save the actor unless we actually need to import them
         if not remote_user:
             return False
+
+        # ensure the remote user is remote
+        if remote_user.local:
+            raise PermissionDenied("Signature from remote instance is a local user")
+        # ensure the actor matches the signed user
+        if remote_user.remote_id != activity.get("actor"):
+            raise PermissionDenied("Signed user does not match actor")
 
         if signature.key_id != remote_user.key_pair.remote_id:
             if (

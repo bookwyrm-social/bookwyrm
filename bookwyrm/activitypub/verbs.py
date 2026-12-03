@@ -2,7 +2,10 @@
 
 from dataclasses import dataclass, field
 from typing import List
+from urllib.parse import urlparse
+
 from django.apps import apps
+from django.core.exceptions import PermissionDenied
 
 from .base_activity import (
     ActivityObject,
@@ -11,6 +14,7 @@ from .base_activity import (
     resolve_remote_id,
 )
 from .ordered_collection import CollectionItem
+from bookwyrm.settings import DOMAIN
 
 
 @dataclass(init=False)
@@ -27,6 +31,38 @@ class Verb(ActivityObject):
         if self.object:
             self.object.to_model(allow_external_connections=allow_external_connections)
 
+    def raise_is_not_owner(self):
+        """Is the actor permitted to perform this action"""
+        # the sender can't be yourself, so this is rejected
+        if is_local_instance(self.actor):
+            raise PermissionDenied()
+        # more particular rules are implemented per verb
+
+
+def is_local_instance(actor):
+    """Is the call coming from inside the house"""
+    sender_instance = urlparse(actor).hostname
+    return sender_instance == DOMAIN
+
+
+def same_sender_and_object(actor, ap_object):
+    """Is the object in question from the same host as the actor"""
+    sender_instance = urlparse(actor).hostname
+
+    object_id = ap_object if isinstance(ap_object, str) else ap_object.id
+    object_instance = urlparse(object_id).hostname
+    return sender_instance == object_instance
+
+
+def same_sender_and_object_actor(actor, ap_object):
+    """Is the object in question from the same host as the actor"""
+    sender_instance = urlparse(actor).hostname
+    try:
+        object_instance = urlparse(ap_object.actor).hostname
+    except AttributeError as err:
+        raise PermissionDenied() from err
+    return sender_instance == object_instance
+
 
 @dataclass(init=False)
 class Create(Verb):
@@ -36,6 +72,13 @@ class Create(Verb):
     cc: List[str] = field(default_factory=lambda: [])
     signature: Signature = None
     type: str = "Create"
+
+    def raise_is_not_owner(self):
+        super().raise_is_not_owner()
+
+        # you can only create your own content, so the sender must match the object
+        if not same_sender_and_object(self.actor, self.object):
+            raise PermissionDenied()
 
 
 @dataclass(init=False)
@@ -66,6 +109,13 @@ class Delete(Verb):
             obj.delete()
         # if we can't find it, we don't need to delete it because we don't have it
 
+    def raise_is_not_owner(self):
+        super().raise_is_not_owner()
+
+        # you can only delete your own content, so the sender must match the object
+        if not same_sender_and_object(self.actor, self.object):
+            raise PermissionDenied()
+
 
 @dataclass(init=False)
 class Update(Verb):
@@ -81,6 +131,13 @@ class Update(Verb):
         self.object.to_model(
             allow_create=False, allow_external_connections=allow_external_connections
         )
+
+    def raise_is_not_owner(self):
+        super().raise_is_not_owner()
+
+        # you can only update your own content, so the sender must match the object
+        if not same_sender_and_object(self.actor, self.object):
+            raise PermissionDenied()
 
 
 @dataclass(init=False)
@@ -127,6 +184,13 @@ class Undo(Verb):
             # if we don't have the object, we can't undo it. happens a lot with boosts
             return
         obj.delete()
+
+    def raise_is_not_owner(self):
+        super().raise_is_not_owner()
+
+        # you can only undo your own content, so the sender must match the object
+        if not same_sender_and_object(self.actor, self.object):
+            raise PermissionDenied()
 
 
 @dataclass(init=False)
@@ -204,6 +268,13 @@ class Add(Verb):
         setattr(item, item.collection_field, target)
         item.save()
 
+    def raise_is_not_owner(self):
+        super().raise_is_not_owner()
+
+        # you can only add your own content, so the sender must match
+        if not same_sender_and_object_actor(self.actor, self.object):
+            raise PermissionDenied()
+
 
 @dataclass(init=False)
 class Remove(Add):
@@ -216,6 +287,13 @@ class Remove(Add):
         obj = self.object.to_model(save=False, allow_create=False)
         if obj:
             obj.delete()
+
+    def raise_is_not_owner(self):
+        super().raise_is_not_owner()
+
+        # you can only remove your own content, so the sender must match
+        if not same_sender_and_object_actor(self.actor, self.object):
+            raise PermissionDenied()
 
 
 @dataclass(init=False)
@@ -270,6 +348,13 @@ class Move(Verb):
         else:
             # we might do something with this to move other objects at some point
             pass
+
+    def raise_is_not_owner(self):
+        super().raise_is_not_owner()
+
+        # you can only move your own content, so the sender must match the object
+        if not same_sender_and_object(self.actor, self.object):
+            raise PermissionDenied()
 
 
 @dataclass(init=False)
