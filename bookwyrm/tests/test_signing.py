@@ -39,24 +39,33 @@ class Signature(TestCase):
     @classmethod
     def setUpTestData(cls):
         """create users and test data"""
-        with (
-            patch("bookwyrm.suggested_users.rerank_suggestions_task.delay"),
-            patch("bookwyrm.activitystreams.populate_stream_task.delay"),
-            patch("bookwyrm.lists_stream.populate_lists_task.delay"),
-        ):
-            cls.mouse = models.User.objects.create_user(
-                f"mouse@{DOMAIN}",
-                "mouse@example.com",
-                "",
-                local=True,
-                localname="mouse",
-            )
-            cls.rat = models.User.objects.create_user(
-                f"rat@{DOMAIN}", "rat@example.com", "", local=True, localname="rat"
-            )
-            cls.cat = models.User.objects.create_user(
-                f"cat@{DOMAIN}", "cat@example.com", "", local=True, localname="cat"
-            )
+        cls.mouse = models.User.objects.create_user(
+            f"mouse@{DOMAIN}",
+            "mouse@example.com",
+            "",
+            local=True,
+            localname="mouse",
+        )
+        cls.rat = models.User.objects.create_user(
+            f"rat@{DOMAIN}", "rat@example.com", "", local=True, localname="rat"
+        )
+        cls.cat = models.User.objects.create_user(
+            f"cat@{DOMAIN}", "cat@example.com", "", local=True, localname="cat"
+        )
+        cls.remote_user = models.User.objects.create_user(
+            "possum@example.com",
+            "",
+            "",
+            remote_id="https://example.com/user/possum",
+            inbox="https://example.com/user/hello/inbox",
+            local=False,
+        )
+        _, public_key = create_key_pair()
+        key_pair = models.KeyPair.objects.create(
+            remote_id=f"{cls.remote_user.remote_id}/#main-key"
+        )
+        cls.remote_user.key_pair = key_pair
+        cls.remote_user.save(broadcast=False)
 
     def setUp(self):
         """test data"""
@@ -101,13 +110,13 @@ class Signature(TestCase):
     def test_correct_signature(self):
         """this one should just work"""
         with patch("bookwyrm.models.relationship.UserFollowRequest.accept"):
-            response = self.send_test_request(sender=self.mouse)
+            response = self.send_test_request(sender=self.remote_user)
         self.assertEqual(response.status_code, 200)
 
     def test_wrong_signature(self):
         """Messages must be signed by the right actor.
         (cat cannot sign messages on behalf of mouse)"""
-        response = self.send_test_request(sender=self.mouse, signer=self.cat)
+        response = self.send_test_request(sender=self.remote_user, signer=self.cat)
         self.assertEqual(response.status_code, 401)
 
     @responses.activate
@@ -215,26 +224,36 @@ class Signature(TestCase):
     @pytest.mark.integration
     def test_changed_data(self):
         """Message data must match the digest header."""
-        with patch("bookwyrm.activitypub.resolve_remote_id"):
+        with patch("bookwyrm.activitypub.resolve_remote_id") as mock:
+            mock.return_value = None
             response = self.send_test_request(
-                self.mouse, send_data=get_follow_activity(self.mouse, self.cat)
+                self.remote_user,
+                send_data=get_follow_activity(self.remote_user, self.cat),
             )
             self.assertEqual(response.status_code, 401)
 
     @pytest.mark.integration
     def test_invalid_digest(self):
         """signature digest must be valid"""
-        with patch("bookwyrm.activitypub.resolve_remote_id"):
+        with patch("bookwyrm.activitypub.resolve_remote_id") as mock:
+            mock.return_value = None
             response = self.send_test_request(
-                self.mouse, digest="SHA-256=AAAAAAAAAAAAAAAAAA"
+                self.remote_user, digest="SHA-256=AAAAAAAAAAAAAAAAAA"
             )
             self.assertEqual(response.status_code, 401)
 
     @pytest.mark.integration
     def test_old_message(self):
         """Old messages should be rejected to prevent replay attacks."""
-        with patch("bookwyrm.activitypub.resolve_remote_id"):
+        with patch("bookwyrm.activitypub.resolve_remote_id") as mock:
+            mock.return_value = None
             response = self.send_test_request(
-                self.mouse, date=http_date(time.time() - 301)
+                self.remote_user, date=http_date(time.time() - 301)
             )
             self.assertEqual(response.status_code, 401)
+
+    @pytest.mark.integration
+    def test_local_signer(self):
+        """Reject incoming objects that seem to be from a local user"""
+        response = self.send_test_request(sender=self.mouse)
+        self.assertEqual(response.status_code, 403)
